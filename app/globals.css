@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* AgriOS Brand Colors */
+  --primary-brand-green: #1e8e3e;
+  --primary-accent: #2daf5c;
+  --secondary-green-light: #81c784;
+  --earth-brown: #8b6f47;
+  --soil-orange: #d9753b;
+  --sky-blue: #1e90ff;
+  --warning-red: #dc3545;
+  --success-green: #28a745;
+
+  /* Neutral colors for light mode */
+  --neutral-white: #ffffff;
+  --neutral-cream: #fff8f0;
+  --neutral-light-gray: #f5f5f5;
+  --neutral-dark-text: #212529;
+  --neutral-secondary-text: #6c757d;
+
+  /* Semantic design tokens using AgriOS colors */
+  --background: var(--neutral-white);
+  --foreground: var(--neutral-dark-text);
+  --card: var(--neutral-white);
+  --card-foreground: var(--neutral-dark-text);
+  --popover: var(--neutral-white);
+  --popover-foreground: var(--neutral-dark-text);
+  --primary: var(--primary-brand-green);
+  --primary-foreground: var(--neutral-white);
+  --secondary: var(--neutral-light-gray);
+  --secondary-foreground: var(--neutral-dark-text);
+  --muted: var(--neutral-light-gray);
+  --muted-foreground: var(--neutral-secondary-text);
+  --accent: var(--soil-orange);
+  --accent-foreground: var(--neutral-white);
+  --destructive: var(--warning-red);
+  --destructive-foreground: var(--neutral-white);
+  --border: #e0e0e0;
+  --input: var(--neutral-white);
+  --ring: var(--primary-brand-green);
+  --chart-1: var(--primary-brand-green);
+  --chart-2: var(--sky-blue);
+  --chart-3: var(--soil-orange);
+  --chart-4: var(--success-green);
+  --chart-5: var(--secondary-green-light);
+  --radius: 0.5rem;
+  --sidebar: var(--primary-brand-green);
+  --sidebar-foreground: var(--neutral-white);
+  --sidebar-primary: var(--primary-accent);
+  --sidebar-primary-foreground: var(--neutral-white);
+  --sidebar-accent: var(--soil-orange);
+  --sidebar-accent-foreground: var(--neutral-white);
+  --sidebar-border: var(--neutral-light-gray);
+  --sidebar-ring: var(--primary-brand-green);
+}
+
+.dark {
+  /* Dark mode colors - subtle dark theme for reduced battery drain */
+  --background: #1a1a1a;
+  --foreground: var(--neutral-white);
+  --card: #2a2a2a;
+  --card-foreground: var(--neutral-white);
+  --popover: #2a2a2a;
+  --popover-foreground: var(--neutral-white);
+  --primary: var(--primary-accent);
+  --primary-foreground: #1a1a1a;
+  --secondary: #333333;
+  --secondary-foreground: var(--neutral-white);
+  --muted: #444444;
+  --muted-foreground: #aaaaaa;
+  --accent: var(--soil-orange);
+  --accent-foreground: #1a1a1a;
+  --destructive: #ff6b6b;
+  --destructive-foreground: #1a1a1a;
+  --border: #333333;
+  --input: #333333;
+  --ring: var(--primary-accent);
+  --chart-1: var(--primary-accent);
+  --chart-2: var(--sky-blue);
+  --chart-3: var(--soil-orange);
+  --chart-4: var(--success-green);
+  --chart-5: var(--secondary-green-light);
+  --sidebar: var(--primary-brand-green);
+  --sidebar-foreground: var(--neutral-white);
+  --sidebar-primary: var(--primary-accent);
+  --sidebar-primary-foreground: #1a1a1a;
+  --sidebar-accent: var(--soil-orange);
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #333333;
+  --sidebar-ring: var(--primary-accent);
+}
+
+/* Typography system using Noto Sans for Indian language support */
+@theme inline {
+  --font-sans: "Noto Sans", "system-ui", sans-serif;
+  --font-mono: "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 1.5rem;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* AgriOS Typography Scale */
+  h1 {
+    @apply text-4xl font-semibold leading-tight tracking-tight;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold leading-snug;
+  }
+
+  h3 {
+    @apply text-xl font-medium leading-relaxed;
+  }
+
+  h4 {
+    @apply text-lg font-medium;
+  }
+
+  body {
+    @apply text-base leading-relaxed;
+  }
+
+  small {
+    @apply text-sm;
+  }
+}
